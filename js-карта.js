@@ -102,13 +102,19 @@ const districtCenters = {
 
 const markersMap = {};
 
+let currentDistrict = 'all';
+
 function filterDistrict(districtKey) {
+    currentDistrict = districtKey;
     const target = districtCenters[districtKey];
+    
     if (target) {
         map.setView(target.coords, target.zoom);
         document.getElementById('district-selected-text').innerText = target.name;
         document.getElementById('district-dropdown').classList.remove('active');
     }
+    
+    refreshMap();
 }
         
 function toggleDropdown(dropdownId) {
@@ -118,32 +124,50 @@ function toggleDropdown(dropdownId) {
 function refreshMap() {
     const listContainer = document.getElementById('priority-list');
     if (listContainer) listContainer.innerHTML = '';
+    let hasPriority = false;
 
     trashBinsData.forEach(bin => {
-        if (!markersMap[bin.id]) {
+        let marker = markersMap[bin.id];
+
+        // 1. Створюємо маркер, якщо його ще немає
+        if (!marker) {
             let color = '#2ecc71'; 
             if (bin.fillLevel === 'none') color = '#D3D3D3';
             else if (bin.fillLevel > 80) color = '#e74c3c';
             else if (bin.fillLevel > 40) color = '#f1c40f';
 
-            const marker = L.circleMarker(bin.coords, {
+            marker = L.circleMarker(bin.coords, {
                 radius: 8,
                 fillColor: color,
                 color: '#fff',
                 weight: 2,
                 opacity: 1,
                 fillOpacity: 0.9
-            }).addTo(map);
+            });
 
             marker.bindPopup(`<b>${bin.title}</b><br>Заповненість: ${bin.fillLevel}%`);
             markersMap[bin.id] = marker;
         }
 
-        if (bin.fillLevel === 'none' || bin.fillLevel > 80) {
-            let icon = bin.fillLevel === 'none' ? '⚪' : '🔴';
-            addListItem(bin.id, icon, bin.title);
+        // 2. Фільтруємо за районом 
+        if (currentDistrict === 'all' || bin.district === currentDistrict) {
+            marker.addTo(map); // Відображаємо маркер на карті
+
+            // Якщо точка проблемна або повна — додаємо до списку пріоритетних
+            if (bin.fillLevel === 'none' || bin.fillLevel > 80) {
+                let icon = bin.fillLevel === 'none' ? '⚪' : '🔴';
+                addListItem(bin.id, icon, bin.title);
+                hasPriority = true;
+            }
+        } else {
+            map.removeLayer(marker); // Ховаємо маркер, якщо він з іншого району
         }
     });
+
+    // Якщо в обраному районі немає пріоритетних точок
+    if (!hasPriority && listContainer) {
+        listContainer.innerHTML = '<div class="dropdown-item">✅ Усі смітники в нормі</div>';
+    }
 }
 
 function addListItem(id, icon, text) {
