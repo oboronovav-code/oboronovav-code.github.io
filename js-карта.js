@@ -194,16 +194,38 @@ function refreshMap() {
     }
 }
 
+const districtBases = {
+    'podilskyi': { title: 'База (Виноградар): просп. Європейського Союзу, 85', coords: [50.5040, 30.4140] },
+    'obolonskyi': { title: 'База (Виноградар): просп. Європейського Союзу, 85', coords: [50.5040, 30.4140] },
+    'shevchenkivskyi': { title: 'База: вул. Дегтярівська', coords: [50.4630, 30.4500] },
+    'pecherskyi': { title: 'База: вул. Дегтярівська', coords: [50.4630, 30.4500] },
+    'sviatoshynskyi': { title: 'База: вул. Миру, 21', coords: [50.4200, 30.3700] },
+    'solomianskyi': { title: 'База (Чоколівка): вул. Волинська, 57', coords: [50.4300, 30.4600] },
+    'holosiivskyi': { title: 'База (Чоколівка): вул. Волинська, 57', coords: [50.4300, 30.4600] },
+    'dniprovskyi': { title: 'База (ДВРЗ): вул. Алма-Атинська, 8', coords: [50.4450, 30.6300] },
+    'desnianskyi': { title: 'База (ДВРЗ): вул. Алма-Атинська, 8', coords: [50.4450, 30.6300] },
+    'darnytskyi': { title: 'База (Рембаза): вул. Зрошувальна, 15', coords: [50.4100, 30.6700] }
+};
+
 function buildOptimizedRoute() {
-    const priorityPoints = getPriorityPoints();
+    const priorityPoints = getPriorityPoints(); // Пріоритетні точки (>50% або 'none')
 
     if (priorityPoints.length === 0) {
-        alert("У цьому районі заповненість усіх смітників в межах норми");
+        alert("У цьому районі немає пріоритетних точок для побудови маршруту!");
         return;
     }
 
-    // Формування масиву координат для Leaflet Routing
-    const waypoints = priorityPoints.map(point => L.latLng(point.coords[0], point.coords[1]));
+    let waypoints = [];
+
+    // Якщо вибрано конкретний район, додаємо його базу як першу точку маршруту
+    if (currentDistrict !== 'all' && districtBases[currentDistrict]) {
+        const base = districtBases[currentDistrict];
+        waypoints.push(L.latLng(base.coords[0], base.coords[1]));
+    }
+
+    priorityPoints.forEach(point => {
+        waypoints.push(L.latLng(point.coords[0], point.coords[1]));
+    });
 
     if (typeof currentRouteControl !== 'undefined' && currentRouteControl) {
         map.removeControl(currentRouteControl);
@@ -215,7 +237,14 @@ function buildOptimizedRoute() {
         language: 'uk',
         createMarker: function() { return null; },
         lineOptions: {
-            styles: [{ color: '#e74c3c', weight: 5, opacity: 0.8, dashArray: '10, 10' }]
+            styles: [
+                { 
+                    color: '#e74c3c', 
+                    weight: 5, 
+                    opacity: 0.8, 
+                    dashArray: '10, 10' // Пунктирна лінія
+                }
+            ]
         }
     }).addTo(map);
 }
