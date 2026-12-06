@@ -234,7 +234,6 @@ function buildOptimizedRoute() {
     currentRouteControl = L.Routing.control({
         waypoints: waypoints,
         routeWhileDragging: false,
-        language: 'uk',
         createMarker: function() { return null; },
         lineOptions: {
             styles: [
