@@ -122,7 +122,7 @@ function toggleDropdown(dropdownId) {
 }
 
 function getPriorityPoints() {
-    return busStopsData.filter(stop => {
+    return trashBinsData.filter(stop => {
         const matchesDistrict = (currentDistrict === 'all' || stop.district === currentDistrict);
 
         const isPriority = (stop.fillLevel === 'none' || stop.fillLevel > 50);
