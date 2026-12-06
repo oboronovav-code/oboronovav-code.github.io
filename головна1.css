@@ -3,7 +3,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: rgb(200, 188, 188); /* Світлий фон сторінки */
+    background-color: rgb(242, 242, 242); /* Світлий фон сторінки */
     color: #333;
     line-height: 1.6;
 }
@@ -14,7 +14,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 5%;
-    background: rgba(200, 188, 188, 0.9);
+    background: rgba(242, 242, 242 0.9);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -129,7 +129,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: calc(100vh - 80px); /* Центрування по висоті мінус висота шапки */
-    background-color: rgb(200, 188, 188); /* Світло-коричневий фон як у features */
+    background-color: rgb(242, 242, 242); /* Світло-коричневий фон як у features */
 }
 
 .auth-card {
@@ -251,13 +251,13 @@ body {
 .map-page-wrapper {
             display: flex;
             min-height: 100vh; /* Висота без шапки */
-            background-color: rgb(200, 188, 188); /* Твій колір фону з CSS */
+            background-color: rgb(242, 242, 242); /* Твій колір фону з CSS */
         }
 
         /* Ліва панель з Figma */
         .map-sidebar {
             width: 240px;
-            background-color: #FFF4F2;
+            background-color: rgb(242, 242, 242);
             padding: 25px 15px;
             display: flex;
             flex-direction: column;
