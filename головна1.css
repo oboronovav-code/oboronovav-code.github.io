@@ -256,16 +256,20 @@ body {
 
         /* Ліва панель з Figma */
         .map-sidebar {
-            width: 220px;
+            width: 240px;
             background-color: #FFF4F2;
             padding: 25px 15px;
             display: flex;
             flex-direction: column;
             gap: 15px;
             border-right: 1px solid #ddd;
-            position: relative; 
-            height: auto;
-            min-height: 100vh;
+            box-sizing: border-box;
+            
+            /* Фіксація сайдбару при прокручуванні */
+            position: sticky;
+            top: 0;             
+            height: 100vh;     
+            overflow-y: auto;  
         }
 
         .side-btn {
@@ -432,6 +436,60 @@ body {
 .close-popup:hover {
     color: #000;
 }
+    
+/* Головний контейнер панелі маршрутизатора */
+.leaflet-routing-container {
+    background-color: #ffffff !important;
+    color: #5d4037 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+    padding: 15px !important;
+    font-family: inherit !important;
+    border: 1px solid #f0e6e5 !important;
+    max-height: 320px !important; /* Обмежуємо висоту, щоб не закривала карту */
+    overflow-y: auto !important;
+    margin: 15px !important;
+}
+
+/* Заголовок панелі (де написано загальний час та відстань) */
+.leaflet-routing-container h2 {
+    font-size: 14px !important;
+    color: #5d4037 !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid #f9f5f4 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+}
+
+.leaflet-routing-container h3 {
+    font-size: 13px !important;
+    color: #806969 !important;
+}
+
+/* Список покрокових інструкцій */
+.leaflet-routing-alt {
+    max-height: 220px !important;
+    overflow-y: auto !important;
+}
+
+/* Кожен рядок інструкції при наведенні */
+.leaflet-routing-alt tr:hover {
+    background-color: #FFF4F2 !important;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* Кнопка згортання/розгортання панелі (яка є вбудованою у плагін) */
+.leaflet-routing-collapse-btn {
+    background-color: #faedea !important;
+    color: #5d4037 !important;
+    border-radius: 50% !important;
+    width: 24px !important;
+    height: 24px !important;
+    text-align: center;
+    line-height: 24px;
+}
+    
 /* Адаптивність для мобільних пристроїв (екрани менше 768px) */
 @media (max-max-width: 768px) {
     
