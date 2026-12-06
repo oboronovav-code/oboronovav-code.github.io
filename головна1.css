@@ -79,7 +79,7 @@ body {
     justify-content: center; /* Центруємо картки в рядку */
     flex-wrap: wrap;
     gap: 30px;
-    background-color: rgb(200, 188, 188);
+    background-color: rgb(242, 242, 242);
 }
 
 .card {
