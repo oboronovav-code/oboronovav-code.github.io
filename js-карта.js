@@ -120,20 +120,31 @@ function filterDistrict(districtKey) {
 function toggleDropdown(dropdownId) {
     document.getElementById(dropdownId).classList.toggle('active');
 }
+
+function getPriorityPoints() {
+    return busStopsData.filter(stop => {
+        const matchesDistrict = (currentDistrict === 'all' || stop.district === currentDistrict);
+
+        const isPriority = (stop.fillLevel === 'none' || stop.fillLevel > 50);
         
+        return matchesDistrict && isPriority;
+    });
+}
+
 function refreshMap() {
     const listContainer = document.getElementById('priority-list');
     if (listContainer) listContainer.innerHTML = '';
+    
     let hasPriority = false;
 
     trashBinsData.forEach(bin => {
         let marker = markersMap[bin.id];
 
-        // 1. Створюємо маркер, якщо його ще немає
         if (!marker) {
-            let color = '#2ecc71'; 
+            let color = '#2ecc71';
             if (bin.fillLevel === 'none') color = '#D3D3D3';
             else if (bin.fillLevel > 80) color = '#e74c3c';
+            else if (bin.fillLevel > 50) color = '#e67e22';
             else if (bin.fillLevel > 40) color = '#f1c40f';
 
             marker = L.circleMarker(bin.coords, {
@@ -145,29 +156,68 @@ function refreshMap() {
                 fillOpacity: 0.9
             });
 
-            marker.bindPopup(`<b>${bin.title}</b><br>Заповненість: ${bin.fillLevel}%`);
+            marker.bindPopup(`<b>${bin.title}</b><br>Заповненість: ${bin.fillLevel === 'none' ? '—' : bin.fillLevel + '%'}`);
             markersMap[bin.id] = marker;
         }
 
-        // 2. Фільтруємо за районом 
-        if (currentDistrict === 'all' || bin.district === currentDistrict) {
-            marker.addTo(map); // Відображаємо маркер на карті
+        // Перевіряємо, чи належить точка до обраного району
+        const matchesDistrict = (currentDistrict === 'all' || bin.district === currentDistrict);
 
-            // Якщо точка проблемна або повна — додаємо до списку пріоритетних
-            if (bin.fillLevel === 'none' || bin.fillLevel > 80) {
-                let icon = bin.fillLevel === 'none' ? '⚪' : '🔴';
-                addListItem(bin.id, icon, bin.title);
-                hasPriority = true;
-            }
+        if (matchesDistrict) {
+            marker.addTo(map); // Показуємо маркер на карті
         } else {
-            map.removeLayer(marker); // Ховаємо маркер, якщо він з іншого району
+            map.removeLayer(marker); // Ховаємо маркер іншого району
         }
     });
 
+    // Отримуємо пріоритетні точки для поточного району та заповнюємо випадаючий список
+    const priorityPoints = getPriorityPoints();
+
+    if (priorityPoints.length > 0) {
+        priorityPoints.forEach(bin => {
+            let icon = '🔴';
+
+            if (bin.fillLevel === 'none') {
+                icon = '⚪'; 
+            } else if (bin.fillLevel > 50 && bin.fillLevel <= 80) {
+                icon = '🟠';
+            }
+
+            addListItem(bin.id, icon, bin.title);
+        });
+        hasPriority = true;
+    }
+
     // Якщо в обраному районі немає пріоритетних точок
     if (!hasPriority && listContainer) {
-        listContainer.innerHTML = '<div class="dropdown-item">✅ Усі смітники в нормі</div>';
+        listContainer.innerHTML = '<div class="dropdown-item">✅ Заповненість усіх смітників в межах норми</div>';
     }
+}
+
+function buildOptimizedRoute() {
+    const priorityPoints = getPriorityPoints();
+
+    if (priorityPoints.length === 0) {
+        alert("У цьому районі заповненість усіх смітників в межах норми");
+        return;
+    }
+
+    // Формування масиву координат для Leaflet Routing
+    const waypoints = priorityPoints.map(point => L.latLng(point.coords[0], point.coords[1]));
+
+    if (typeof currentRouteControl !== 'undefined' && currentRouteControl) {
+        map.removeControl(currentRouteControl);
+    }
+
+    currentRouteControl = L.Routing.control({
+        waypoints: waypoints,
+        routeWhileDragging: false,
+        language: 'uk',
+        createMarker: function() { return null; },
+        lineOptions: {
+            styles: [{ color: '#e74c3c', weight: 5, opacity: 0.8 }]
+        }
+    }).addTo(map);
 }
 
 function addListItem(id, icon, text) {
