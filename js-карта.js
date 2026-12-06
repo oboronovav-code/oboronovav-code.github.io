@@ -215,7 +215,7 @@ function buildOptimizedRoute() {
         language: 'uk',
         createMarker: function() { return null; },
         lineOptions: {
-            styles: [{ color: '#e74c3c', weight: 5, opacity: 0.8 }]
+            styles: [{ color: '#e74c3c', weight: 5, opacity: 0.8, dashArray: '10, 10' }]
         }
     }).addTo(map);
 }
