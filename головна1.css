@@ -48,7 +48,7 @@ body {
 /* Головний екран (Hero) */
 #hero {
     height: 450px;
-    background: url('карта на заставку.jpg') center/cover no-repeat; /* Замініть на ваше фото карти */
+    background: url('карта на заголовок.jpg') center/cover no-repeat; /* Замініть на ваше фото карти */
     display: flex;
     justify-content: center;
     align-items: center;
