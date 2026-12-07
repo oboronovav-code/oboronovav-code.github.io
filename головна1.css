@@ -206,27 +206,6 @@ body {
     text-decoration: none;
 }
 
-/* Розділювач "або" */
-.auth-divider {
-    text-align: center;
-    margin: 20px 0;
-    position: relative;
-    color: #888;
-    font-size: 14px;
-}
-
-.auth-divider::before, .auth-divider::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    width: 40%;
-    height: 1px;
-    background-color: #ddd;
-}
-
-.auth-divider::before { left: 0; }
-.auth-divider::after { right: 0; }
-
 /* Кнопка "Увійти", яка замінила текст */
 .btn-alt {
     display: block;
