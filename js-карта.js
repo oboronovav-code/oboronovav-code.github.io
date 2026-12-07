@@ -113,6 +113,11 @@ function filterDistrict(districtKey) {
         document.getElementById('district-selected-text').innerText = target.name;
         document.getElementById('district-dropdown').classList.remove('active');
     }
+
+    if (typeof currentRouteControl !== 'undefined' && currentRouteControl) {
+        map.removeControl(currentRouteControl);
+        currentRouteControl = null;
+    }
     
     refreshMap();
 }
