@@ -302,12 +302,12 @@ function saveReport() {
     const station = document.getElementById('report-station').value;
 
     if (!station) {
-        alert("Будь ласка, введіть назву станції!");
+        alert("Будь ласка, введіть назву зупинки!");
         return;
     }
 
-    console.log(`Звіт створено: Період - ${period}, Станція - ${station}`);
-    alert(`Звіт для станції "${station}" (${period}) успішно збережено!`);
+    console.log(`Звіт створено: Період - ${period}, Зупинка - ${station}`);
+    alert(`Звіт для зупинки "${station}" (${period}) успішно збережено!`);
     
     // Закриваємо форму після збереження
     document.getElementById('report-form-container').style.display = 'none';
